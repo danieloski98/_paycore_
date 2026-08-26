@@ -1,8 +1,14 @@
 "use client"
 
 import React, { useState } from 'react'
-import { Wallet, Menu, X } from 'lucide-react'
+import { Wallet, Menu, X, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -37,7 +43,21 @@ export function SiteHeader() {
 
         {/* Actions */}
         <div className="hidden md:flex items-center gap-4">
-          <Link href="/company-login" className="text-sm font-medium hover:text-zinc-600 transition-colors">Log In</Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="text-sm font-medium hover:text-zinc-600 transition-colors cursor-pointer flex items-center gap-1">
+                Log In <ChevronDown className="size-3.5 opacity-70" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48 bg-background border border-border">
+              <DropdownMenuItem asChild>
+                <Link href="/company-login" className="w-full cursor-pointer">Company Portal</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/employee-login" className="w-full cursor-pointer">Employee Portal</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Link
             href="/create-account"
             className="inline-flex h-10 items-center justify-center rounded-md bg-black px-6 text-sm font-medium text-white transition-all hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
@@ -67,7 +87,11 @@ export function SiteHeader() {
             <Link href="/privacy" onClick={() => setMobileMenuOpen(false)} className="text-muted-foreground hover:text-foreground">Privacy Policy</Link>
             <Link href="#" onClick={() => setMobileMenuOpen(false)} className="text-muted-foreground hover:text-foreground">Resources</Link>
             <hr className="border-border my-2" />
-            <Link href="/company-login" className="py-2 text-center text-sm font-medium text-foreground">Log In</Link>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs uppercase text-muted-foreground tracking-wider font-semibold px-2 mb-1">Log In</span>
+              <Link href="/company-login" onClick={() => setMobileMenuOpen(false)} className="rounded-md py-2 px-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Company Portal</Link>
+              <Link href="/employee-login" onClick={() => setMobileMenuOpen(false)} className="rounded-md py-2 px-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">Employee Portal</Link>
+            </div>
             <Link
               href="/create-account"
               className="flex h-11 items-center justify-center rounded-md bg-black text-sm font-medium text-white dark:bg-white dark:text-black"
